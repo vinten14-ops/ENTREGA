@@ -32,12 +32,15 @@ class MainActivity : Activity() {
     private var historyMode = false
     private var currentLocation: Location? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        db = DeliveryDb(this)
-        requestGps()
-        showHome()
-    }
+ override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    CrashLogger.install(applicationContext)
+
+    db = DeliveryDb(this)
+    requestGps()
+    showHome()
+}
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
     private fun text(value: String, size: Float = 16f, color: Int = white, bold: Boolean = false): TextView =

@@ -2,11 +2,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Permissão para acessar a internet -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Permissões para localização GPS -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
@@ -15,7 +14,10 @@
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
 
-        <!-- Tela principal -->
+        <activity
+            android:name=".MapActivity"
+            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -26,11 +28,6 @@
             </intent-filter>
 
         </activity>
-
-        <!-- Tela Minha Rota -->
-        <activity
-            android:name=".MapActivity"
-            android:exported="false" />
 
     </application>
 

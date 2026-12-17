@@ -49,6 +49,7 @@ class MapActivity : Activity() {
                 settings.userAgentString + " MotoboyEntregas/1.0"
 
             webViewClient = object : WebViewClient() {
+
                 override fun shouldOverrideUrlLoading(
                     view: WebView?,
                     request: WebResourceRequest?
@@ -73,6 +74,7 @@ class MapActivity : Activity() {
         }
 
         setContentView(webView)
+
         webView.loadDataWithBaseURL(
             "https://motoboy.local/",
             mapHtml(),
@@ -92,11 +94,12 @@ class MapActivity : Activity() {
                 put("source", delivery.source)
                 put("address", delivery.address)
             }
+
             array.put(item)
         }
 
         webView.evaluateJavascript(
-            "loadDeliveries(${array})",
+            "loadDeliveries($array)",
             null
         )
     }
@@ -127,7 +130,6 @@ class MapActivity : Activity() {
 
                 if (lastLocation != null) {
                     locationListener.onLocationChanged(lastLocation)
-                    break
                 }
 
                 locationManager.requestLocationUpdates(
@@ -137,6 +139,7 @@ class MapActivity : Activity() {
                     locationListener
                 )
             }
+
         } catch (e: SecurityException) {
             Toast.makeText(
                 this,
@@ -193,11 +196,14 @@ class MapActivity : Activity() {
             <head>
                 <meta name="viewport"
                     content="width=device-width, initial-scale=1.0">
+
                 <link rel="stylesheet"
                     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
                 <script
                     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
                 </script>
+
                 <style>
                     html, body, #map {
                         height: 100%;
@@ -206,10 +212,12 @@ class MapActivity : Activity() {
                         padding: 0;
                         background: #111827;
                     }
+
                     .info {
                         font-family: Arial;
                         font-size: 14px;
                     }
+
                     .number {
                         color: white;
                         font-weight: bold;
@@ -219,6 +227,7 @@ class MapActivity : Activity() {
                     }
                 </style>
             </head>
+
             <body>
                 <div id="map"></div>
 
@@ -260,6 +269,7 @@ class MapActivity : Activity() {
                         markers.forEach(function(marker) {
                             map.removeLayer(marker);
                         });
+
                         markers = [];
 
                         if (deliveries.length === 0) {
@@ -289,6 +299,7 @@ class MapActivity : Activity() {
                             if (!response.ok) {
                                 throw new Error('Falha na busca');
                             }
+
                             return response.json();
                         })
                         .then(function(results) {
@@ -338,7 +349,10 @@ class MapActivity : Activity() {
                             markers.push(marker);
                         })
                         .catch(function(error) {
-                            console.log('Erro ao localizar endereço:', error);
+                            console.log(
+                                'Erro ao localizar endereço:',
+                                error
+                            );
                         });
                     }
                 </script>
@@ -355,6 +369,7 @@ class MapActivity : Activity() {
 
         webView.destroy()
         db.close()
+
         super.onDestroy()
     }
 }
